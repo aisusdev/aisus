@@ -1,6 +1,6 @@
 # aisus
 
-aisus is a VS Code extension with agent skills. A coding agent maps a repository into a diagram whose boxes open the code they cite. aisus cloud at https://aisus.dev shares maps with a team, and an IntelliJ plugin and a GitHub Action reuse the same viewer and model. Bug-hunt learning sessions are an experimental second track.
+aisus is a VS Code extension with agent skills. A coding agent maps a repository into a diagram whose boxes open the code they cite. aisus cloud, which teams host themselves, shares maps with a team. The site at https://aisus.dev runs on Vercel. An IntelliJ plugin and a GitHub Action reuse the same viewer and model. Bug-hunt learning sessions are an experimental second track.
 
 ## Shifts
 
@@ -61,7 +61,7 @@ These need a teammate's explicit go, every time. Record each one you hit in `doc
 - **No ties outside aisus.** Name no other project, old product name or former repository anywhere in the tree. Use no links that work only through a redirect, no symbolic links and no migration shims that name old folders. History is never rewritten.
 - **Words.** Use prose and few words. Nothing on any page or panel is smaller than body text. If a sentence isn't worth body size, delete it. Use no slop words, rhetorical questions, em dashes or exclamation marks. "aisus" is always lowercase.
 - **Design.** Start from the approved designs in `docs/design/`. Screenshot at desktop and phone widths before you call UI done. The site is light, with pale green paper, forest ink and the lime accent #c8ef72. `docs/design/site-style.md` describes it.
-- **Money and secrets.** Keep running costs low. Today that is one t4g.small server. Never print secret values.
+- **Money and secrets.** Keep running costs low. Today that is Vercel's free Hobby plan. Never print secret values.
 - **Licence.** Never propose the MIT licence.
 
 ## Writing style
@@ -92,6 +92,7 @@ These are green before every push. `docs/maintaining.md` says how to run each.
 
 - Always: `npm run check` (typecheck, tests, docs check, build, notices) and `npm run test:e2e`.
 - When `apps/cloud/` or the viewer changes: the cloud's `test`, `typecheck`, `build` and `test:web`.
+- When `apps/site/` changes: the site's `test`, `typecheck`, `build` and `test:web`.
 - When `apps/intellij/` or the viewer changes: `./gradlew test` in `apps/intellij/`. It needs JDK 21. On a machine without Java, say so in the log and let CI's `plugin` job run it.
 
 CI on `main` is not fully green yet. `docs/open.md` lists the failing jobs. A push must not add a new failure.

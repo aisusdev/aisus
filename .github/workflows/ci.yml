@@ -95,6 +95,20 @@ jobs:
       - run: npx -w apps/cloud playwright install --with-deps chromium
       - run: npm run -w apps/cloud test:web
 
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run -w apps/site test
+      - run: npm run -w apps/site typecheck
+      - run: npm run -w apps/site build
+      - run: npx -w apps/site playwright install --with-deps chromium
+      - run: npm run -w apps/site test:web
+
   # CLD-10: the self-hosting image builds, and its health endpoint answers.
   cloud-image:
     runs-on: ubuntu-latest
