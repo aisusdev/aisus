@@ -6,8 +6,8 @@ import { GuideTree } from "../../../../components/GuideTree";
 import { docTree } from "../../../../lib/docs";
 
 // Change both together whenever the page's steps change.
-const UPDATED = "2026-11-02";
-const UPDATED_TEXT = "2 November 2026";
+const UPDATED = "2026-12-22";
+const UPDATED_TEXT = "22 December 2026";
 
 const SECTIONS = [
   { href: "#what", label: "What it does" },
@@ -35,7 +35,7 @@ export default function AisusPrPage() {
             <div className="steps-with-picture steps-panel">
               <ol className="steps">
                 <li>The diagram, drawn from the pull request&apos;s own code.</li>
-                <li>Its page in aisus cloud, where each box opens the code it cites.</li>
+                <li>Its page in your aisus cloud, where each box opens the code it cites.</li>
                 <li>The commit it was drawn from, so a later push shows the diagram may be out of date.</li>
               </ol>
               <PullRequestPicture />
@@ -50,18 +50,18 @@ export default function AisusPrPage() {
                 <li>The aisus skills are installed. The extension adds them, or <a href="/get-started#skills">install the skills alone</a>.</li>
                 <li>The GitHub CLI, <code>gh</code>, is installed and signed in. Run <code>gh auth status</code> to check.</li>
                 <li>The repository has a main map. <a href="/get-started#generate">Generate one</a> with the focus left empty.</li>
-                <li>An upload token for the repository is set, as below.</li>
+                <li>An aisus cloud you host, with an upload token for the repository, as below.</li>
               </ol>
             </div>
             <h3 id="token">Set an upload token</h3>
-            <p>/aisus-pr stores the diagram in aisus cloud so the comment can show it, and the token proves you may publish for this repository.</p>
+            <p>/aisus-pr stores the diagram in an aisus cloud so the comment can show it, and the token proves you may publish for this repository. aisus.dev no longer hosts a cloud, so the diagram goes to one you run yourself. <a href="/docs/cloud">The aisus cloud guide</a> explains how.</p>
             <div className="steps-panel panel-body">
               <ol className="steps">
-                <li>Sign in at aisus.dev and open the repository.</li>
+                <li>Sign in to your aisus cloud and open the repository.</li>
                 <li>Open <b>Settings</b> and choose <b>Create upload token</b>.</li>
                 <li>In the terminal where your agent runs, set the cloud&apos;s address and the token.</li>
               </ol>
-              <CodeBlock code="export AISUS_CLOUD_URL=https://aisus.dev" label="the cloud address" language="shell" />
+              <CodeBlock code="export AISUS_CLOUD_URL=<your cloud's address>" label="the cloud address" language="shell" />
               <CodeBlock code="export AISUS_TOKEN=<your token>" label="the token line" language="shell" />
             </div>
             <p>Keep the token out of the repository. Revoke it in the repository&apos;s Settings if it leaks.</p>
@@ -81,7 +81,7 @@ export default function AisusPrPage() {
 
           <section id="lands">
             <h2><span className="guide-step">5</span>What lands on the pull request</h2>
-            <p>One comment. It quotes your instructions when you gave some, then shows the diagram, a link to its page in aisus cloud and the commit it was drawn from.</p>
+            <p>One comment. It quotes your instructions when you gave some, then shows the diagram, a link to its page in your aisus cloud and the commit it was drawn from.</p>
             <p>A box filled in green is code the pull request changed. A pale green box uses changed code. A dashed box marked NEW is code the pull request adds, and a dashed arrow is a new import.</p>
           </section>
 

@@ -69,7 +69,7 @@ export default function GetStartedPage() {
                     <>
                       <div className="steps-with-picture">
                         <ol className="steps">
-                          <li>Download the VSIX file.<a className="btn btn-primary steps-button" href="/install" data-umami-event="install">Download the VSIX</a></li>
+                          <li>Download the VSIX file.<a className="btn btn-primary steps-button" href="/install">Download the VSIX</a></li>
                           <li>In the <b>Extensions</b> view, open the <b>⋯</b> menu at its top.</li>
                           <li>Choose <b>Install from VSIX…</b> and pick the file you downloaded.</li>
                         </ol>

@@ -1,0 +1,556 @@
+/* Base page styles. site-redesign.css supplies the public light visual system.
+   Text is never set smaller than body text, except inside the homepage's feature demos and in code. */
+:root {
+  --bg: #08090b;
+  --bg-1: #0c0e11;
+  --bg-2: #121519;
+  --bg-3: #1a1e24;
+  --canvas: #0a0c0f;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.12);
+  --line-3: rgba(255, 255, 255, 0.18);
+  --text: #f2f4f1;
+  --text-2: #a6ada7;
+  --text-3: #777e79;
+  --accent: #c5f24a;
+  --accent-rgb: 197, 242, 74;
+  --accent-hi: #d4f86f;
+  --accent-ink: #0c1300;
+  --teal: #2fd6a8;
+  --moved: #7cc4ff;
+  --edited: #f5b14c;
+  --missing: #ff6b6b;
+  --danger: #ff6b6b;
+  --r-sm: 9px;
+  --r-md: 11px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-2xl: 22px;
+  --header: 64px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "Ubuntu Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "Ubuntu Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Ubuntu Sans Mono", "DejaVu Sans Mono", monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
+
+input:not([type]),
+input[type="text"] {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.i {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Buttons */
+.btn,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.button {
+  height: 40px;
+  padding: 0 16px;
+  margin: 4px 6px 4px 0;
+}
+
+.btn:hover,
+.button:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn .i {
+  width: 17px;
+  height: 17px;
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(var(--accent-rgb), 0.9), 0 10px 30px -12px rgba(var(--accent-rgb), 0.7);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hi);
+  border-color: transparent;
+}
+
+.btn-sm {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  gap: 7px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(8, 9, 11, 0.78);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  backdrop-filter: saturate(150%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  height: var(--header);
+  gap: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.brand .mark {
+  width: 26px;
+  height: 26px;
+}
+
+.brand small {
+  font-weight: 500;
+  color: var(--text-3);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+}
+
+.nav a,
+.account a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text-2);
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav a:hover,
+.account a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.top-r {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: none;
+  position: relative;
+}
+
+.menu summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  cursor: pointer;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu nav {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  display: grid;
+  min-width: 200px;
+  padding: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.menu nav a {
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--text-2);
+  border-radius: 8px;
+}
+
+.menu nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 120px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.site-footer a {
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+/* Functional pages: settings, docs, privacy, gallery, sign-in, dashboard and plan notes */
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 32px 40px;
+}
+
+.page h1 {
+  margin: 0 0 20px;
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+
+.page h2,
+.markdown h2 {
+  margin: 40px 0 12px;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+
+.page h3,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin: 28px 0 10px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.page p,
+.page li {
+  color: var(--text);
+}
+
+.page ul,
+.page ol {
+  padding-left: 22px;
+}
+
+.page li + li {
+  margin-top: 6px;
+}
+
+.page a:not(.button):not(.btn) {
+  color: var(--text);
+  border-bottom: 1px solid var(--line-3);
+  transition: border-color 0.15s;
+}
+
+.page a:not(.button):not(.btn):hover {
+  border-color: var(--accent);
+}
+
+.page > nav.muted {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  line-height: 2;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.page .muted {
+  color: var(--text-2);
+}
+
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px 0;
+  border-radius: 8px;
+}
+
+.markdown blockquote {
+  margin: 16px 0;
+  padding: 4px 18px;
+  border-left: 2px solid var(--accent);
+  color: var(--text-2);
+}
+
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 32px 0;
+}
+
+/* P-7: the first run and "Your repositories" */
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--white);
+}
+
+.choice > div {
+  flex: 1 1 320px;
+}
+
+.page .choice h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.choice p {
+  margin: 0;
+}
+
+.choice ul {
+  margin: 12px 0 0;
+}
+
+@media (max-width: 640px) {
+
+  .choice {
+    padding: 16px;
+  }
+}
+
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown table {
+  display: block;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  text-align: left;
+}
+
+thead th {
+  background: var(--bg-2);
+  font-weight: 600;
+}
+
+pre {
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--bg-1);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow-wrap: anywhere;
+}
+
+/* Code in a docs table breaks only between words, so a column is never narrower than its longest word, and a
+   code-only first column stays on one line. A table wider than the page scrolls inside its own box. */
+.markdown td code,
+.markdown th code {
+  overflow-wrap: normal;
+}
+
+.markdown td:first-child > code:only-child {
+  white-space: nowrap;
+}
+
+/* Button rows */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .nav {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header: 58px;
+  }
+  .wrap,
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .page {
+    padding-top: 36px;
+  }
+  .page h1 {
+    font-size: 32px;
+  }
+  .site-header .wrap {
+    gap: 10px;
+  }
+  .top-r .account {
+    display: none;
+  }
+  .cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .cta .btn {
+    width: 100%;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

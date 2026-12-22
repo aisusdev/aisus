@@ -28,7 +28,7 @@ export default function IntellijPage() {
             <p>The aisus plugin works in IntelliJ IDEA and the other JetBrains IDEs, version 2026.1 or newer.</p>
             <div className="steps-with-picture steps-panel">
               <ol className="steps">
-                <li>Download the plugin&apos;s zip file. Keep it zipped.<a className="btn btn-primary steps-button" href="/install/intellij" data-umami-event="install-intellij">Download the IntelliJ release</a></li>
+                <li>Download the plugin&apos;s zip file. Keep it zipped.<a className="btn btn-primary steps-button" href="/install/intellij">Download the IntelliJ release</a></li>
                 <li>Open <b>Settings</b> with <kbd>⌘</kbd><kbd>,</kbd> on macOS, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> on Windows and Linux, and choose <b>Plugins</b>.</li>
                 <li>Click <b>⚙</b> at the top of Plugins and choose <b>Install Plugin from Disk…</b>.</li>
                 <li>Pick the zip file, then restart the IDE when it asks.</li>

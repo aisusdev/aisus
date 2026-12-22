@@ -1,9 +1,7 @@
-// CLD-08: `/` is the landing page for everyone. The signed-in home is /cloud (CLD-20).
-import { currentUser } from "../../auth";
-import { Landing } from "../../components/Landing";
+// `/` opens the cloud. The homepage, the guide and the docs are the site's, at aisus.dev.
+import { redirect } from "next/navigation";
+import { CLOUD } from "../../lib/paths";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  return <Landing signedIn={(await currentUser()) !== null} />;
+export default function Home() {
+  redirect(CLOUD);
 }

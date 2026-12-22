@@ -10,7 +10,8 @@
   "workspaces": [
     "packages/*",
     "apps/vscode",
-    "apps/cloud"
+    "apps/cloud",
+    "apps/site"
   ],
   "scripts": {
     "build": "node esbuild.mjs",
