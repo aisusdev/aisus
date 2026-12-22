@@ -27,7 +27,8 @@ Generating a map needs Claude Code or Codex installed and signed in. Viewing map
 | Folder | What it holds |
 |---|---|
 | `apps/vscode/` | The VS Code extension |
-| `apps/cloud/` | aisus cloud, the Next.js server behind aisus.dev |
+| `apps/cloud/` | aisus cloud, the Next.js server teams host themselves |
+| `apps/site/` | The site at aisus.dev: the homepage, the guide, the docs and the install addresses |
 | `apps/intellij/` | The IntelliJ plugin |
 | `apps/action/` | The GitHub Action that checks pull requests |
 | `packages/core/` | The map model, layout and checks that every app shares |

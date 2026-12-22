@@ -56,12 +56,19 @@ The CLI lives in `packages/cli/`. A build bundles it into `apps/vscode/dist/cli/
 - The source is in `apps/action/src/`.
 - Run `npm run action` to rebuild `apps/action/dist/index.js`, and commit the rebuilt file, because the Action runs from it. CI's `action-dist` job fails when the two differ.
 
+## The site
+
+- The site at aisus.dev is the Next 16 app in `apps/site/`, with the homepage, Get Started, the docs, privacy and the `/install` addresses. Its styles are plain CSS in `apps/site/src/app/`.
+- **The docs pages** at `/docs` render the files listed in `apps/site/src/lib/docs.ts`.
+- **Run it locally** with `npm run -w apps/site build`, then `npm run -w apps/site start -- -p 3000`, and open http://localhost:3000.
+- **Deploying:** Vercel builds `apps/site/` on every push to `main` and serves it at aisus.dev, on dennie's Hobby plan. Each pull request gets a preview address. Page views appear in the Vercel project's Analytics tab.
+
 ## aisus cloud
 
+- aisus.dev no longer hosts the cloud. People run it themselves, as [cloud.md](cloud.md#host-it-yourself) describes.
 - The cloud is the Next 16 app in `apps/cloud/`, using PGlite and Drizzle, with next-auth for GitHub sign-in and plain CSS in `apps/cloud/src/app/globals.css`.
 - **Plans** are in `apps/cloud/plans.ts`, and Stripe calls are in `apps/cloud/src/lib/billing.ts`. To change plans or prices, update ADR 0067 and `infra/stripe-setup.sh`.
 - **Migrations:** append new ones to `apps/cloud/src/db/migrations.ts` and never edit old ones.
-- **The docs pages** at `/docs` render the files listed in `apps/cloud/src/lib/docs.ts`.
 
 ### Run it locally
 
@@ -88,9 +95,9 @@ AISUS_TOKEN=<token> node <aisus checkout>/apps/vscode/dist/cli/aisus.mjs publish
 
 The map then shows at http://localhost:3000/acme/demo. To sign in with your real GitHub account, create an OAuth app whose callback is `http://localhost:3000/api/auth/callback/github`, use its ID and secret, and leave out the three mock URLs. `infra/local/compose.yaml` runs the same app in Docker.
 
-## Deploying the cloud
+## Running the cloud on one server
 
-Deploying is a hard stop. Get a teammate's go first.
+`infra/` runs the cloud on one server. It ran aisus.dev until 2026-12-22, and anyone who hosts the cloud can use it the same way.
 
 - `infra/deploy.sh [ref]` deploys `origin/main`, or the named ref, to the server. The server builds the image itself.
 - **Local files:** the script needs `~/.config/aisus/` with `secrets.env`, `aisus.pem`, `server.env` and `known_hosts`. Get these from a teammate by a private channel, never through git. Add your own SSH key to the server rather than share `aisus.pem`. `infra/env.example` lists the secrets.

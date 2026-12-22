@@ -65,7 +65,7 @@ The sidebar's setup checklist names anything missing and offers a fix for each.
 
 ### aisus cloud
 
-aisus cloud puts your maps on the web at [aisus.dev](https://aisus.dev), with a page for each pull request and links you can share. [The aisus cloud guide](docs/cloud.md) shows how to share a map from VS Code or a terminal, the plans, and how to host it yourself.
+aisus cloud puts your maps on the web, with a page for each pull request and links you can share. You host it yourself. [The aisus cloud guide](docs/cloud.md) shows how to run it and how to share a map from VS Code or a terminal.
 
 ## Where to find it
 

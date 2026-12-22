@@ -1,6 +1,6 @@
 # aisus cloud
 
-aisus cloud puts your maps on the web at [aisus.dev](https://aisus.dev), so your team can open them in a browser without installing anything. Only maps and check results are uploaded, never your code.
+aisus cloud puts your maps on the web, so your team can open them in a browser without installing anything. You run it yourself, as [Host it yourself](#host-it-yourself) describes. aisus.dev no longer hosts one. Only maps and check results are uploaded, never your code.
 
 ## What you get
 
@@ -11,33 +11,27 @@ aisus cloud puts your maps on the web at [aisus.dev](https://aisus.dev), so your
 
 ## Before you start
 
-1. Sign in at [aisus.dev](https://aisus.dev) with GitHub.
-2. Choose a plan in Settings. The cloud keeps maps on Pro and Team. On Free, the extension, the skills and the pull request comment still work, all locally.
-
-| Plan | Price | What the cloud keeps |
-|---|---|---|
-| Free | No cost | No maps |
-| Pro | US$5 a month | The maps of your own repositories, public and private, with their history, pull request pages and share links |
-| Team | US$10 per seat a month | The same for an organization's repositories, and the team dashboard |
+1. Run your aisus cloud, as below.
+2. Sign in to it with GitHub.
 
 ## Share a map from VS Code
 
 1. At the bottom of the aisus sidebar, next to "aisus cloud is off", click **Turn on**, and tick the setting that opens.
-2. In the sidebar's Maps list, open a map's **⋯** menu and choose **Share to aisus cloud**.
-3. Choose **Team space** to share it with your team, or **Personal space** to keep it to yourself.
-4. Sign in with GitHub if VS Code asks.
+2. Click **Sign in with GitHub** and type your cloud's address when VS Code asks for it.
+3. In the sidebar's Maps list, open a map's **⋯** menu and choose **Share to aisus cloud**.
+4. Choose **Team space** to share it with your team, or **Personal space** to keep it to yourself.
 5. aisus shows exactly what it will send. Click **Send**.
 
-The map opens at `aisus.dev/cloud/u/<owner>/<repo>`.
+The map opens at `/cloud/u/<owner>/<repo>` on your cloud.
 
 ## Share a map from a terminal
 
-1. On aisus.dev, open your repository's settings and create an upload token.
+1. On your cloud, open your repository's settings and create an upload token.
 2. Download `aisus.mjs` from the [latest release](https://github.com/aisusdev/aisus/releases).
 3. On your default branch, run this command with your token.
 
    ```bash
-   AISUS_TOKEN=<your token> node aisus.mjs publish --url https://aisus.dev
+   AISUS_TOKEN=<your token> node aisus.mjs publish --url <your cloud's address>
    ```
 
 ## Update the map on every pull request
@@ -56,7 +50,7 @@ In your repository's settings, create a share link. Anyone with the link can vie
 
 ## Host it yourself
 
-You can run your own aisus cloud. Without Stripe keys, every account gets everything.
+Without Stripe keys, every account gets everything.
 
 1. Create a GitHub OAuth app.
 2. Set `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
