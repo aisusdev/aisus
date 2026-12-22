@@ -1,19 +1,19 @@
-// The public site's header and footer. Signed out, Sign in opens /cloud/signin. Signed in, Open cloud opens /cloud (CLD-20).
+// The header and footer of the cloud's public pages. Links to the guide and the docs open the site at aisus.dev. Signed out, Sign in opens /cloud/signin. Signed in, Open cloud opens /cloud (CLD-20).
 import type { ReactNode } from "react";
 import { currentUser } from "../../auth";
 import { GoArrow } from "../../components/GoArrow";
 import { HeaderShadow } from "../../components/HeaderShadow";
-import { CLOUD, signInPath } from "../../lib/paths";
+import { CLOUD, SITE_URL, signInPath } from "../../lib/paths";
 import { GALLERY_ENABLED } from "../../lib/siteFeatures";
 
 const MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=aisus.aisus";
 
 const LINKS = [
-  { href: "/#features", label: "Features" },
+  { href: `${SITE_URL}/#features`, label: "Features" },
   { href: "/pricing", label: "Pricing" },
   ...(GALLERY_ENABLED ? [{ href: "/gallery", label: "Gallery" }] : []),
-  { href: "/#faq", label: "FAQ" },
-  { href: "/docs", label: "Docs" },
+  { href: `${SITE_URL}/#faq`, label: "FAQ" },
+  { href: `${SITE_URL}/docs`, label: "Docs" },
 ];
 
 // The runner: the three-node map as a figure heading for the wordmark. The head is the root and the legs are its children.
@@ -50,7 +50,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             <nav className="nav" aria-label="Main">
               {LINKS.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
             </nav>
-            <a className="btn btn-primary btn-sm" href="/get-started" data-umami-event="get-started">Get Started<GoArrow /></a>
+            <a className="btn btn-primary btn-sm" href={`${SITE_URL}/get-started`} data-umami-event="get-started">Get Started<GoArrow /></a>
           </div>
           <div className="top-r">
             <span className="account">{account}</span>
@@ -75,15 +75,15 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           </div>
           <nav className="footer-links" aria-label="Product">
             <strong>Product</strong>
-            <a href="/#features">Features</a>
-            <a href="/get-started">Get Started</a>
+            <a href={`${SITE_URL}/#features`}>Features</a>
+            <a href={`${SITE_URL}/get-started`}>Get Started</a>
             <a href="/pricing">Pricing</a>
             {GALLERY_ENABLED && <a href="/gallery">Gallery</a>}
-            <a href="/#faq">FAQ</a>
+            <a href={`${SITE_URL}/#faq`}>FAQ</a>
           </nav>
           <nav className="footer-links" aria-label="Project">
             <strong>Project</strong>
-            <a href="/docs">Docs</a>
+            <a href={`${SITE_URL}/docs`}>Docs</a>
             <a href={MARKETPLACE}>VS Code extension ↗</a>
             <a href="https://github.com/aisusdev/aisus">GitHub ↗</a>
             <a href="/privacy">Privacy</a>

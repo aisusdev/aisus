@@ -1,5 +1,5 @@
 // CLD-20 [web]: the signed-in pages sit under /cloud. A signed-out visit there goes to /cloud/signin and
-// comes back after it, the landing page's Sign in opens it, every old signed-in path redirects to its new
+// comes back after it, the cloud's / opens /cloud, every old signed-in path redirects to its new
 // one, and account and repository pages sit under /cloud/u/<owner>.
 import { expect, test } from "@playwright/test";
 import { MAP, signInAsDev, upload } from "./support";
@@ -14,11 +14,9 @@ test("CLD-20 a signed-out visit to /cloud or /cloud/settings goes to /cloud/sign
   await expect(page.locator("h1")).toHaveText("dev");
 });
 
-test("CLD-20 the landing page's Sign in opens /cloud/signin", async ({ page }) => {
+test("CLD-20 the cloud's / opens /cloud", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".site-header").getByRole("link", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/cloud\/signin$/);
-  await expect(page.getByRole("button", { name: "Sign in with GitHub" })).toBeVisible();
+  await expect(page).toHaveURL(/\/cloud\/signin\?callbackUrl=%2Fcloud$/);
 });
 
 test("CLD-20 signed in, /cloud is white and its primary button is pink", async ({ page }) => {

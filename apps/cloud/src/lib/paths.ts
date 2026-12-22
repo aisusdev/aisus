@@ -5,6 +5,9 @@ export type AccountTab = "repositories" | "dashboard" | "people";
 
 const part = encodeURIComponent;
 
+/** The public site, which holds the guide, the docs and the install addresses. */
+export const SITE_URL = "https://aisus.dev";
+
 export const CLOUD = "/cloud";
 export const CLOUD_SETTINGS = "/cloud/settings";
 

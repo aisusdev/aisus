@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { currentUser } from "../../auth";
 import { CloudNav } from "../../components/CloudNav";
 import { HeaderShadow } from "../../components/HeaderShadow";
-import { CLOUD, signInPath } from "../../lib/paths";
+import { CLOUD, SITE_URL, signInPath } from "../../lib/paths";
 import "./cloud.css";
 
 export default async function CloudLayout({ children }: { children: ReactNode }) {
@@ -27,7 +27,7 @@ export default async function CloudLayout({ children }: { children: ReactNode })
           </>
         ) : (
           <nav className="cloud-nav cloud-nav--site" aria-label="Site">
-            <a href="/#map">Features</a>
+            <a href={`${SITE_URL}/#features`}>Features</a>
             <a href="/pricing">Pricing</a>
             <a href={signInPath()}>Sign in</a>
           </nav>
