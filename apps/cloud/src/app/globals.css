@@ -110,15 +110,6 @@ input[type="text"] {
   flex: none;
 }
 
-.sr-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 /* Buttons */
 .btn,
 .button {
@@ -210,11 +201,6 @@ input[type="text"] {
   font-size: 19px;
   letter-spacing: -0.03em;
   color: var(--text);
-}
-
-.brand .mark {
-  width: 26px;
-  height: 26px;
 }
 
 .brand small {
@@ -331,10 +317,6 @@ input[type="text"] {
   padding: 56px 32px 40px;
 }
 
-.page--wide {
-  max-width: 1296px;
-}
-
 .page h1 {
   margin: 0 0 20px;
   font-family: var(--display);
@@ -345,8 +327,7 @@ input[type="text"] {
   overflow-wrap: anywhere;
 }
 
-.page h2,
-.markdown h2 {
+.page h2 {
   margin: 40px 0 12px;
   font-family: var(--display);
   font-size: 24px;
@@ -355,11 +336,7 @@ input[type="text"] {
   font-weight: 620;
 }
 
-.page h3,
-.markdown h3,
-.markdown h4,
-.markdown h5,
-.markdown h6 {
+.page h3 {
   margin: 28px 0 10px;
   font-family: var(--display);
   font-size: 19px;
@@ -408,27 +385,6 @@ input[type="text"] {
   color: var(--text-2);
 }
 
-.markdown img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 24px 0;
-  border-radius: 8px;
-}
-
-.markdown blockquote {
-  margin: 16px 0;
-  padding: 4px 18px;
-  border-left: 2px solid var(--accent);
-  color: var(--text-2);
-}
-
-.markdown hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 32px 0;
-}
-
 .dashboard {
   display: block;
   overflow-x: auto;
@@ -456,12 +412,6 @@ input[type="text"] {
 /* P-7: the first run and "Your repositories" */
 .first-run {
   max-width: 720px;
-}
-
-.first-run__step {
-  margin: 0 0 8px;
-  color: var(--text-2);
-  font-weight: 650;
 }
 
 .first-run__lede {
@@ -673,7 +623,6 @@ table {
   overflow-x: auto;
 }
 
-.markdown table,
 .audit {
   display: block;
 }
@@ -708,17 +657,6 @@ code {
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.06);
   overflow-wrap: anywhere;
-}
-
-/* Code in a docs table breaks only between words, so a column is never narrower than its longest word, and a
-   code-only first column stays on one line. A table wider than the page scrolls inside its own box. */
-.markdown td code,
-.markdown th code {
-  overflow-wrap: normal;
-}
-
-.markdown td:first-child > code:only-child {
-  white-space: nowrap;
 }
 
 /* The shared map viewer keeps its own look; its container sits under the header. */
@@ -763,14 +701,6 @@ body:has(.map-shell) .site-footer {
   padding-left: 20px;
 }
 
-/* Button rows */
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-
 /* Responsive */
 @media (max-width: 1020px) {
   .nav {
@@ -801,15 +731,6 @@ body:has(.map-shell) .site-footer {
   }
   .top-r .account {
     display: none;
-  }
-  .cta {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .cta .btn {
-    width: 100%;
-    height: 50px;
   }
   .map-side {
     left: 12px;
