@@ -43,7 +43,26 @@ export function cloudEnabled(): boolean {
 }
 
 function cloudUrl(): string {
-  return vscode.workspace.getConfiguration("aisus").get<string>("cloud.url", "https://aisus.dev");
+  return vscode.workspace.getConfiguration("aisus").get<string>("cloud.url", "").trim();
+}
+
+/**
+ * The address of the aisus cloud the user hosts. While `aisus.cloud.url` is empty, it asks for one
+ * and saves it to the setting. It returns `null` when none is given.
+ */
+async function cloudAddress(): Promise<string | null> {
+  const saved = cloudUrl();
+  if (saved !== "") return saved;
+  const typed = await vscode.window.showInputBox({
+    prompt: "The address of the aisus cloud you host",
+    placeHolder: "https://cloud.example.com",
+    ignoreFocusOut: true,
+    validateInput: (text) => (/^https?:\/\/\S+$/.test(text.trim()) ? undefined : "An address that starts with https://"),
+  });
+  const url = typed?.trim() ?? "";
+  if (url === "") return null;
+  await vscode.workspace.getConfiguration("aisus").update("cloud.url", url, vscode.ConfigurationTarget.Global);
+  return url;
 }
 
 /** CLD-19: the cloud's address without the scheme, such as "aisus.dev". */
@@ -83,6 +102,7 @@ export async function cloudAccount(): Promise<string | null> {
 
 /** CLD-19: asks for the GitHub sign-in. A dismissed sign-in leaves things as they were. */
 export async function signInToCloud(): Promise<void> {
+  if ((await cloudAddress()) === null) return;
   try {
     await githubToken(true);
   } catch {
@@ -106,6 +126,8 @@ export async function shareMapCommand(root: string, file: string): Promise<void>
     void vscode.window.showInformationMessage("Share to aisus cloud works in a git repository with a github.com origin and a checked-out branch.");
     return;
   }
+  const url = await cloudAddress();
+  if (url === null) return;
   const picked = await vscode.window.showQuickPick(
     [
       { label: "Personal space", description: "Only you can see it", space: "personal" as const },
@@ -132,13 +154,13 @@ export async function shareMapCommand(root: string, file: string): Promise<void>
     return;
   }
   await showPreview(JSON.stringify(payload, null, 2));
-  const confirmed = await vscode.window.showInformationMessage(`Send exactly this JSON to ${cloudUrl()}, to your ${picked.space === "personal" ? "personal space" : "team space"}?`, { modal: true }, "Send");
+  const confirmed = await vscode.window.showInformationMessage(`Send exactly this JSON to ${url}, to your ${picked.space === "personal" ? "personal space" : "team space"}?`, { modal: true }, "Send");
   if (confirmed !== "Send") return;
   const token = await githubToken(true);
   if (token === undefined) return;
   let result;
   try {
-    result = await postUpload(cloudUrl(), token, payload);
+    result = await postUpload(url, token, payload);
   } catch (error) {
     const action = await vscode.window.showErrorMessage(`aisus cloud can't be reached: ${(error as Error).message}`, "Try Again");
     if (action === "Try Again") await shareMapCommand(root, file);
@@ -189,7 +211,7 @@ export interface PulledMap {
  * the cloud off, no sign-in, or no github.com origin.
  */
 export async function branchCloudMaps(root: string): Promise<PulledMap[] | null> {
-  if (!cloudEnabled()) return null;
+  if (!cloudEnabled() || cloudUrl() === "") return null;
   const context = repoContext(root);
   if (context === null) return null;
   const token = await githubToken(false);
@@ -246,11 +268,13 @@ export async function openFromCloud(extensionUri: vscode.Uri, root: string): Pro
   if (!cloudEnabled()) return null;
   const context = repoContext(root);
   if (context === null) return null;
+  const url = await cloudAddress();
+  if (url === null) return null;
   let maps: BranchMaps;
   try {
     const token = await githubToken(true);
     if (token === undefined) return null;
-    maps = await pullMaps(cloudUrl(), token, context.repo, context.branch);
+    maps = await pullMaps(url, token, context.repo, context.branch);
   } catch (error) {
     void vscode.window.showWarningMessage(`aisus cloud can't be reached, so the local map opens: ${(error as Error).message}`, "Open Settings").then((action) => {
       if (action === "Open Settings") void vscode.commands.executeCommand("workbench.action.openSettings", "aisus.cloud");

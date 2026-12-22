@@ -149,6 +149,24 @@ suite("CLD-12 CLD-16 aisus cloud in VS Code", () => {
     assert.deepEqual(signIns, [{ provider: "github", scopes: ["read:user", "repo"] }]);
   });
 
+  test("with the cloud on and no address set, Share asks for the cloud's address and sends nothing until one is given", async () => {
+    await vscode.workspace.getConfiguration("aisus").update("cloud.enabled", true, vscode.ConfigurationTarget.Global);
+    await vscode.workspace.getConfiguration("aisus").update("cloud.url", undefined, vscode.ConfigurationTarget.Global);
+    const file = join(root, `.aisus/maps/${RUN}/candidate.json`);
+    ui.answers.inputBox.push(undefined);
+    await hook.postFromHome({ type: "shareMap", file });
+    assert.equal(ui.inputBoxes[0]!.prompt, "The address of the aisus cloud you host");
+    assert.equal(ui.quickPicks.length, 0);
+    assert.equal(cloud.requests.length, 0);
+    ui.answers.inputBox.push(cloud.url);
+    ui.answers.quickPick.push("Team space");
+    ui.answers.info.push("Send");
+    await hook.postFromHome({ type: "shareMap", file });
+    assert.equal(vscode.workspace.getConfiguration("aisus").get("cloud.url"), cloud.url);
+    assert.equal(cloud.requests.length, 1);
+    assert.equal(cloud.requests[0]!.path, "/api/v1/uploads");
+  });
+
   test("Open Architecture opens the branch's cloud map when the local map was drawn at an ancestor of its commit", async () => {
     await vscode.workspace.getConfiguration("aisus").update("cloud.enabled", true, vscode.ConfigurationTarget.Global);
     const head = git(root, "rev-parse", "HEAD");

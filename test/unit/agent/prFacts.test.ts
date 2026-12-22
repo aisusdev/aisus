@@ -60,3 +60,17 @@ test("PRC-07 pr-publish --dry-run prints an accepted pull run as the pull reques
   expect(published.status).toBe(0);
   expect(published.json()["payload"]).toMatchObject({ repo: "acme/shop", commit: head, branch: "session-cache", kind: "diagram", meta: { pull: 42, run, instructions: "Show the cache" } });
 });
+
+test("pr-publish without AISUS_CLOUD_URL sends nothing and names no cloud host", () => {
+  const { root, head } = pullRequest();
+  git(root, "remote", "add", "origin", "https://github.com/acme/shop.git");
+  const facts = runScript("pr-facts", ["--pull", "42", "--base", "main", "--head", head, "--instructions", "Show the cache"], { cwd: root }).json();
+  const run = facts["runFolder"].replace(".aisus/maps/", "");
+  put(root, facts["draft"], JSON.stringify({ meta: { title: "Cache" }, components: [{ id: "cache", type: "backend", label: "Session cache", tag: "new", sources: [{ path: "src/cache.ts", line: 1 }] }] }));
+  expect(runScript("validate", [facts["draft"]], { cwd: root }).status).toBe(0);
+  const published = runScript("pr-publish", ["--pull", "42", "--base", "main", "--run", run], { cwd: root, env: { ...process.env, AISUS_CLOUD_URL: "", AISUS_TOKEN: "token" } });
+  const output = published.stdout + published.stderr;
+  expect(published.status).not.toBe(0);
+  expect(output).toContain("publishing needs AISUS_CLOUD_URL, the address of the aisus cloud you host.");
+  expect(output).not.toContain("aisus.dev");
+});

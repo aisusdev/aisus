@@ -112,8 +112,8 @@
         },
         "aisus.cloud.url": {
           "type": "string",
-          "default": "https://aisus.dev",
-          "description": "The aisus cloud to share maps with and pull them from."
+          "default": "",
+          "description": "The address of the aisus cloud you host, to share maps with and pull them from. aisus asks for it the first time the cloud needs it."
         },
         "aisus.bugHunt.enabled": {
           "type": "boolean",

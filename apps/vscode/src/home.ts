@@ -147,9 +147,9 @@ export class HomeView implements vscode.WebviewViewProvider, vscode.Disposable {
 
   private async pullStatus(root: string): Promise<CloudStatus> {
     if (!cloudEnabled()) return { state: "off" };
-    const account = await cloudAccount();
-    if (account === null) return { state: "signedOut" };
     const host = cloudHost();
+    const account = host === "" ? null : await cloudAccount();
+    if (account === null) return { state: "signedOut" };
     try {
       const pulled = await branchCloudMaps(root);
       if (pulled !== null) {

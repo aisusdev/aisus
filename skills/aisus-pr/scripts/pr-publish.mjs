@@ -9697,7 +9697,7 @@ async function main(args, env) {
     return 0;
   }
   const token = env["AISUS_TOKEN"];
-  if (!cloud) return fail("publishing needs AISUS_CLOUD_URL, such as https://aisus.dev.");
+  if (!cloud) return fail("publishing needs AISUS_CLOUD_URL, the address of the aisus cloud you host.");
   if (!token) return fail("publishing needs an upload token in AISUS_TOKEN, from the repository's settings in aisus cloud.");
   let result;
   try {
